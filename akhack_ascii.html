@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akhack — ASCII</title>
+<style>
+:root{--bg:#0d0e10;--fg:#e8e6e1;--mute:#8b8a86;--line:#2a2b2e;--panel:rgba(22,23,26,.86);--accent:#f2c14e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#ece7da;--fg:#1c1b19;--mute:#6f6b60;--line:#cfc8b6;--panel:rgba(244,240,228,.9);--accent:#9a3b1f}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+body.calibrating #stage{cursor:crosshair}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;z-index:5}
+.brand{font-weight:700;letter-spacing:.14em}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav button{background:none;border:0;padding:6px 12px;border-radius:99px;color:var(--mute)}
+nav button:hover{color:var(--fg)}
+#welcome{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,7vw,110px);background:linear-gradient(90deg,var(--bg) 35%,transparent);transition:opacity .6s,visibility .6s}
+#welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+h1{font:800 clamp(34px,7.4vw,104px)/.95 "Arial Black",Impact,sans-serif;letter-spacing:-.03em;margin:0 0 22px;max-width:9em}
+#welcome p{max-width:34em;color:var(--mute);font-size:clamp(15px,1.6vw,19px);margin:0 0 32px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:99px;border:1px solid var(--fg);background:none;font-weight:600}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+footer{position:fixed;bottom:0;left:0;right:0;padding:16px 24px calc(16px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:12px;z-index:5;display:flex;justify-content:space-between;pointer-events:none}
+body[data-mode="workspace"] footer{display:none}
+#drop{position:fixed;inset:12px;border:2px dashed var(--accent);border-radius:18px;z-index:9;display:none;align-items:center;justify-content:center;font-size:22px;background:rgba(0,0,0,.45);color:#fff}
+body.dragging #drop{display:flex}
+#workspace-dock{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);display:flex;gap:4px;padding:6px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:18px;z-index:6;max-width:calc(100vw - 16px);overflow-x:auto;transition:transform .5s}
+body[data-mode="workspace"] #workspace-dock{transform:translate(-50%,0)}
+#workspace-dock button{background:none;border:0;border-radius:12px;padding:9px 12px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#workspace-dock button:hover,#workspace-dock button[aria-pressed="true"],#workspace-dock button[aria-expanded="true"]{background:var(--line)}
+kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--mute)}
+#tune-panel,#about{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 36px));padding:18px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:16px;z-index:6}
+#about{top:64px;bottom:auto}
+[hidden]{display:none!important}
+#tune-panel h2,#about h2{font-size:15px;margin:0 0 12px}
+#tune-panel label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-bottom:10px;color:var(--mute);font-size:13px}
+#tune-panel input{grid-column:1/3;width:100%;accent-color:var(--accent)}
+#about p{margin:0;color:var(--mute)}
+#toast{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-14px);max-width:min(560px,calc(100vw - 32px));padding:11px 18px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);border-radius:12px;z-index:8;opacity:0;pointer-events:none;transition:.35s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#debug{position:fixed;left:16px;top:calc(70px + env(safe-area-inset-top,0px));font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--accent);z-index:5;white-space:pre;pointer-events:none}
+.sr{position:absolute;left:-9999px}
+@media (max-width:640px){nav{padding:12px 14px}#workspace-dock kbd{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-mode="welcome">
+<canvas id="stage" aria-label="Interactive ASCII portrait canvas" role="img"></canvas>
+
+<nav aria-label="Primary">
+  <span class="brand">Akhack — ASCII</span>
+  <ul>
+    <li><button id="nav-workspace">Workspace</button></li>
+    <li><button id="nav-controls">Controls</button></li>
+    <li><button id="nav-about">About</button></li>
+  </ul>
+</nav>
+
+<main>
+<section id="welcome" aria-labelledby="hl">
+  <h1 id="hl">INTERACTIVE ANIMATED ASCII PORTRAIT</h1>
+  <p><em>Turn ordinary photographs into living, breathing ASCII artwork. Built with motion and craft.</em></p>
+  <div class="row">
+    <button class="btn primary" id="pick" aria-label="Pick a photo from your device">Pick Photo</button>
+    <button class="btn" id="explore" aria-label="Explore with a sample portrait">Explore</button>
+  </div>
+</section>
+<section id="workspace" aria-label="Workspace"></section>
+</main>
+
+<div id="debug" hidden aria-live="off"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="drop">Drop an image anywhere to render it</div>
+<input type="file" id="file" accept="image/*" class="sr" tabindex="-1" aria-hidden="true">
+
+<aside id="about" hidden aria-label="About">
+  <h2>About</h2>
+  <p>Everything runs in your browser. Photos are read locally and never leave your device. Drop an image, press C to mark the eyes and chin, then move your cursor: the portrait looks back and blinks.</p>
+</aside>
+
+<aside id="tune-panel" hidden aria-label="Animation Controls">
+  <h2>Animation Controls</h2>
+  <label>Density <output id="o-density"></output><input type="range" id="density" min="50" max="220" step="2" aria-label="Character density"></label>
+  <label>Scatter <output id="o-scatter"></output><input type="range" id="scatter" min="0.2" max="2" step="0.1" aria-label="Scatter distance"></label>
+  <label>Reveal seconds <output id="o-duration"></output><input type="range" id="duration" min="0.6" max="5" step="0.1" aria-label="Reveal duration"></label>
+  <label>Idle wave <output id="o-wave"></output><input type="range" id="wave" min="0" max="3" step="0.1" aria-label="Idle wave strength"></label>
+  <label>Contrast <output id="o-contrast"></output><input type="range" id="contrast" min="0.6" max="1.8" step="0.05" aria-label="Contrast"></label>
+  <label>Cursor push <output id="o-repel"></output><input type="range" id="repel" min="0" max="3" step="0.1" aria-label="Cursor repel strength"></label>
+  <button class="btn" id="reset" style="padding:8px 16px">Reset</button>
+</aside>
+
+<div id="workspace-dock" role="toolbar" aria-label="Workspace controls">
+  <button id="b-replay" aria-label="Replay reveal (R)">Replay <kbd>R</kbd></button>
+  <button id="b-calibrate" aria-label="Calibrate eyes and chin (C)">Calibrate <kbd>C</kbd></button>
+  <button id="b-debug" aria-pressed="false" aria-label="Toggle debug (D)">Debug <kbd>D</kbd></button>
+  <button id="b-theme" aria-pressed="true" aria-label="Toggle dark or paper theme (B)">Dark <kbd>B</kbd></button>
+  <button id="b-tune" aria-expanded="false" aria-controls="tune-panel" aria-label="Open animation controls (T)">Tune <kbd>T</kbd></button>
+  <button id="b-export" aria-label="Export PNG (E)">Export PNG <kbd>E</kbd></button>
+</div>
+
+<footer><span>Runs locally. No uploads, no backend.</span><span>Akhack — ASCII</span></footer>
+
+<script>
+(()=>{
+"use strict";
+const $=s=>document.querySelector(s);
+const cv=$("#stage"),ctx=cv.getContext("2d"),off=document.createElement("canvas"),octx=off.getContext("2d",{willReadFrequently:true});
+const DEF={density:120,scatter:1,duration:2.2,wave:1,contrast:1.1,repel:1};
+const P={...DEF};
+const RAMP=" .:-=+*#%@";
+let W=0,H=0,DPR=1,img=null,calib=null,cells=null,R=null,t0=0,light=false,debug=false;
+let mx=-1e4,my=-1e4,gx=0,gy=0,nextBlink=3,fps=0,lastT=performance.now(),calStep=-1,calPts=[],small=null;
+let toastTimer;
+
+function toast(msg,ms=4200){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);if(ms)toastTimer=setTimeout(()=>t.classList.remove("show"),ms)}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;build()}
+
+/* ---------- sample portrait (drawn procedurally, no assets) ---------- */
+function sample(){
+  const c=document.createElement("canvas");c.width=640;c.height=800;const g=c.getContext("2d");
+  let b=g.createRadialGradient(320,300,60,320,400,560);b.addColorStop(0,"#2fa3a0");b.addColorStop(1,"#10213a");g.fillStyle=b;g.fillRect(0,0,640,800);
+  g.fillStyle="#d8503a";g.beginPath();g.ellipse(320,820,300,230,0,0,7);g.fill();
+  g.fillStyle="#b9754f";g.fillRect(265,500,110,140);
+  let s=g.createLinearGradient(170,0,470,0);s.addColorStop(0,"#d99a6c");s.addColorStop(.5,"#f1bf94");s.addColorStop(1,"#c98557");
+  g.fillStyle="#2a1a12";g.beginPath();g.ellipse(320,320,175,215,0,0,7);g.fill();
+  g.fillStyle=s;g.beginPath();g.ellipse(320,350,152,188,0,0,7);g.fill();
+  g.fillStyle="#2a1a12";g.beginPath();g.ellipse(320,200,160,80,0,Math.PI,0);g.fill();
+  g.fillStyle="#fff";[243,397].forEach(x=>{g.beginPath();g.ellipse(x,320,27,13,0,0,7);g.fill()});
+  g.fillStyle="#2f6fb0";[243,397].forEach(x=>{g.beginPath();g.arc(x,320,11,0,7);g.fill()});
+  g.fillStyle="#05080c";[243,397].forEach(x=>{g.beginPath();g.arc(x,320,5,0,7);g.fill()});
+  g.strokeStyle="#2a1a12";g.lineWidth=9;g.lineCap="round";g.beginPath();g.moveTo(205,282);g.quadraticCurveTo(243,262,280,280);g.moveTo(360,280);g.quadraticCurveTo(397,262,435,282);g.stroke();
+  g.strokeStyle="#b97a56";g.lineWidth=5;g.beginPath();g.moveTo(320,330);g.quadraticCurveTo(300,400,322,418);g.stroke();
+  g.fillStyle="#b83c4a";g.beginPath();g.ellipse(320,468,44,13,0,0,7);g.fill();
+  return c;
+}
+const SAMPLE_CAL={pts:[[.38,.4],[.62,.4],[.5,.67]]};
+
+/* ---------- build the character grid ---------- */
+function build(){
+  if(!img)return;
+  const a=img.width/img.height;let dh=H*.84,dw=dh*a;if(dw>W*.92){dw=W*.92;dh=dw/a}
+  const cols=P.density,cw=dw/cols,rows=Math.max(8,Math.round(dh/(cw*1.9))),ch=dh/rows;
+  R={x0:(W-dw)/2,y0:(H-dh)/2+10,dw,dh,cols,rows,cw,ch};
+  off.width=cols;off.height=rows;octx.drawImage(img,0,0,cols,rows);
+  small=octx.getImageData(0,0,cols,rows).data;
+  const n=cols*rows;
+  cells={n,tx:new Float32Array(n),ty:new Float32Array(n),sx:new Float32Array(n),sy:new Float32Array(n),dl:new Float32Array(n),mask:new Uint8Array(n),w:new Float32Array(n),col:new Array(n),chr:new Array(n)};
+  for(let i=0;i<n;i++){
+    const c=i%cols,r=(i/cols)|0,p=i*4;
+    let rr=small[p],gg=small[p+1],bb=small[p+2];
+    const k=v=>Math.max(0,Math.min(255,(v-128)*P.contrast+128));rr=k(rr);gg=k(gg);bb=k(bb);
+    const lum=(.299*rr+.587*gg+.114*bb)/255,d=light?1-lum:lum;
+    cells.chr[i]=RAMP[Math.max(1,Math.min(9,Math.round(d*9)))];
+    cells.col[i]=`rgb(${rr|0},${gg|0},${bb|0})`;
+    cells.tx[i]=R.x0+(c+.5)*cw;cells.ty[i]=R.y0+(r+.5)*ch;
+    cells.sx[i]=cells.tx[i]+(Math.random()-.5)*W*1.5*P.scatter;
+    cells.sy[i]=cells.ty[i]+(Math.random()-.5)*H*1.5*P.scatter;
+    cells.dl[i]=Math.random()*.45+(c/cols)*.25;
+  }
+  maskEyes();
+}
+function pxOf(p){return[R.x0+p[0]*R.dw,R.y0+p[1]*R.dh]}
+function maskEyes(){
+  if(!cells||!calib)return;cells.mask.fill(0);
+  const L=pxOf(calib.pts[0]),Rr=pxOf(calib.pts[1]),rad=Math.hypot(L[0]-Rr[0],L[1]-Rr[1])*.17;
+  calib.rad=rad;
+  for(let i=0;i<cells.n;i++){[L,Rr].forEach((e,j)=>{
+    const d=Math.hypot(cells.tx[i]-e[0],(cells.ty[i]-e[1])*1.6);
+    if(d<rad){cells.mask[i]=j+1;cells.w[i]=1-d/rad}
+  })}
+  const sc=Math.min(R.cols-1,Math.max(0,Math.round(((L[0]+Rr[0])/2-R.x0)/R.cw))),sr=Math.max(0,Math.round((Math.min(L[1],Rr[1])-rad*1.8-R.y0)/R.ch)),p=(sr*R.cols+sc)*4;
+  calib.skin=`rgb(${small[p]},${small[p+1]},${small[p+2]})`;
+}
+
+/* ---------- render ---------- */
+const ease=t=>1-Math.pow(1-t,3);
+function draw(now,dbg){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()||"#0d0e10";
+  ctx.fillRect(0,0,W,H);
+  if(!cells)return;
+  const el=(now-t0)/1000,tm=now/1000,dur=Math.max(.3,P.duration);
+  ctx.font=`${(R.ch*.98).toFixed(1)}px ui-monospace,Menlo,Consolas,monospace`;ctx.textAlign="center";ctx.textBaseline="middle";
+  let bl=0;
+  if(calib&&el>dur){if(tm>nextBlink){const q=(tm-nextBlink)/.2;if(q<1)bl=1-Math.abs(q*2-1);else nextBlink=tm+2.5+Math.random()*3.5}}
+  const rad2=(110*P.repel)**2,chin=calib?R.y0+calib.pts[2][1]*R.dh:0;
+  let aliveAll=true;
+  for(let i=0;i<cells.n;i++){
+    let t=(el-cells.dl[i]*dur*.5)/(dur*.55);
+    if(t<=0){aliveAll=false;continue}
+    let x,y,al=1;
+    if(t<1){aliveAll=false;const e=ease(t);x=cells.sx[i]+(cells.tx[i]-cells.sx[i])*e;y=cells.sy[i]+(cells.ty[i]-cells.sy[i])*e;al=e}
+    else{
+      x=cells.tx[i];y=cells.ty[i];
+      const ph=tm*1.3+x*.012+y*.016;x+=Math.sin(ph)*.7*P.wave;y+=Math.cos(ph*.9)*.9*P.wave;
+      const dx=x-mx,dy=y-my,d2=dx*dx+dy*dy;
+      if(d2<rad2&&d2>1){const d=Math.sqrt(d2),f=(1-d/(Math.sqrt(rad2)))*18;x+=dx/d*f;y+=dy/d*f}
+      if(calib){x+=gx*3*Math.max(0,Math.min(1,(chin+R.ch*3-cells.ty[i])/(R.ch*6)))}
+    }
+    let c=cells.col[i],ch=cells.chr[i];
+    const m=cells.mask[i];
+    if(m&&t>=1){
+      if(bl>.35){c=calib.skin;ch="-"}
+      else{x+=gx*calib.rad*.3*cells.w[i];y+=gy*calib.rad*.2*cells.w[i]}
+    }
+    ctx.globalAlpha=al;ctx.fillStyle=c;ctx.fillText(ch,x,y);
+  }
+  ctx.globalAlpha=1;
+  if(dbg&&debug){
+    ctx.strokeStyle="#f2c14e";ctx.lineWidth=1;ctx.strokeRect(R.x0,R.y0,R.dw,R.dh);
+    if(calib)calib.pts.forEach((p,i)=>{const [px,py]=pxOf(p);ctx.beginPath();ctx.arc(px,py,i<2?calib.rad:8,0,7);ctx.stroke()});
+  }
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  fps+=(1000/(now-lastT)-fps)*.08;lastT=now;
+  draw(now,true);
+  if(debug&&R)$("#debug").textContent=`fps ${fps.toFixed(0)}\ngrid ${R.cols} x ${R.rows} (${cells.n} chars)\ncalibrated ${calib?"yes":"no"}\ngaze ${gx.toFixed(2)}, ${gy.toFixed(2)}\ntheme ${light?"paper":"dark"}`;
+}
+
+/* ---------- image loading ---------- */
+function setImage(src,cal,msg){
+  img=src;calib=cal?{pts:cal.pts.map(p=>p.slice())}:null;
+  build();replay();enter();
+  if(msg)toast(msg,6500);
+}
+function loadFile(f){
+  if(!f||!f.type.startsWith("image/")){toast("That file isn’t an image. Choose a JPG, PNG or WebP.");return}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{setImage(im,null,"Photo loaded locally. Press C (or click Calibrate) to align eyes and chin for blinking and gaze tracking.");URL.revokeObjectURL(u)};
+  im.onerror=()=>toast("Couldn’t read that image. Try another file.");
+  im.src=u;
+}
+function enter(){document.body.dataset.mode="workspace";$("#welcome").classList.add("hide")}
+function replay(){t0=performance.now();if(cells)for(let i=0;i<cells.n;i++){cells.sx[i]=cells.tx[i]+(Math.random()-.5)*W*1.5*P.scatter;cells.sy[i]=cells.ty[i]+(Math.random()-.5)*H*1.5*P.scatter}}
+
+/* ---------- controls ---------- */
+function ensureImg(){if(!img)setImage(sample(),SAMPLE_CAL,"Sample portrait loaded. Move your cursor to make it look around.");return true}
+function calibrate(){
+  if(!img){toast("Load a photo first.");return}
+  calStep=0;calPts=[];document.body.classList.add("calibrating");toast("Click the center of the left eye (on screen)",0);
+}
+function calClick(e){
+  if(calStep<0)return;
+  calPts.push([(e.clientX-R.x0)/R.dw,(e.clientY-R.y0)/R.dh]);calStep++;
+  const msgs=["Now click the center of the right eye","Now click the bottom of the chin"];
+  if(calStep<3)toast(msgs[calStep-1],0);
+  else{
+    if(calPts[0][0]>calPts[1][0])[calPts[0],calPts[1]]=[calPts[1],calPts[0]];
+    calib={pts:calPts};calStep=-1;document.body.classList.remove("calibrating");maskEyes();toast("Calibrated. Eyes will blink and follow your cursor.")
+  }
+}
+function toggleDebug(){debug=!debug;$("#debug").hidden=!debug;$("#b-debug").setAttribute("aria-pressed",debug)}
+function toggleTheme(){light=!light;document.documentElement.dataset.theme=light?"light":"dark";$("#b-theme").textContent="";$("#b-theme").append(light?"Paper ":"Dark ",Object.assign(document.createElement("kbd"),{textContent:"B"}));$("#b-theme").setAttribute("aria-pressed",!light);build();t0=performance.now()-P.duration*1000*2}
+function toggleTune(force){const p=$("#tune-panel");p.hidden=force===undefined?!p.hidden:!force;$("#b-tune").setAttribute("aria-expanded",!p.hidden)}
+function exportPNG(){
+  if(!cells){toast("Nothing to export yet. Pick a photo first.");return}
+  draw(performance.now(),false);
+  cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Akhack-ascii.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);toast("Exported Akhack-ascii.png")},"image/png");
+}
+
+/* ---------- wiring ---------- */
+$("#pick").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{loadFile(e.target.files[0]);e.target.value=""};
+$("#explore").onclick=ensureImg;
+$("#nav-workspace").onclick=()=>{ensureImg();enter()};
+$("#nav-controls").onclick=()=>{ensureImg();toggleTune()};
+$("#nav-about").onclick=()=>{$("#about").hidden=!$("#about").hidden};
+$("#b-replay").onclick=replay;$("#b-calibrate").onclick=calibrate;$("#b-debug").onclick=toggleDebug;
+$("#b-theme").onclick=toggleTheme;$("#b-tune").onclick=()=>toggleTune();$("#b-export").onclick=exportPNG;
+cv.addEventListener("click",calClick);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;gx=Math.max(-1,Math.min(1,(mx-W/2)/(W/2)));gy=Math.max(-1,Math.min(1,(my-H/2)/(H/2)))});
+addEventListener("pointerleave",()=>{mx=my=-1e4});
+addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||(e.target.tagName==="INPUT"&&e.target.type==="file"))return;
+  const k=e.key.toLowerCase();
+  if(k==="escape"){calStep=-1;document.body.classList.remove("calibrating");return}
+  if(document.body.dataset.mode!=="workspace")return;
+  ({r:replay,c:calibrate,d:toggleDebug,b:toggleTheme,t:()=>toggleTune(),e:exportPNG})[k]?.();
+});
+let dragN=0;
+addEventListener("dragenter",e=>{e.preventDefault();dragN++;document.body.classList.add("dragging")});
+addEventListener("dragover",e=>e.preventDefault());
+addEventListener("dragleave",()=>{if(--dragN<=0){dragN=0;document.body.classList.remove("dragging")}});
+addEventListener("drop",e=>{e.preventDefault();dragN=0;document.body.classList.remove("dragging");loadFile(e.dataTransfer.files[0])});
+
+/* tune sliders */
+const keys=Object.keys(DEF);
+function syncUI(){keys.forEach(k=>{$("#"+k).value=P[k];$("#o-"+k).textContent=P[k]})}
+keys.forEach(k=>$("#"+k).addEventListener("input",e=>{
+  P[k]=parseFloat(e.target.value);$("#o-"+k).textContent=P[k];
+  if(k==="density"||k==="contrast"){const t=t0;build();t0=t}
+  if(k==="scatter")replay();
+}));
+$("#reset").onclick=()=>{Object.assign(P,DEF);syncUI();build();replay()};
+syncUI();
+
+addEventListener("resize",resize);
+resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
