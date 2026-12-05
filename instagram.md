@@ -67,24 +67,36 @@ Add a subtle "@Aqeedat_137" watermark centered at the very bottom. Keep the comp
 # Caption, Hashtags & Growth Optimization
 
 ```
-I am growing an Instagram account named "@Aqeedat_137" focused on deep Hindi/Urdu shayari, nostalgic memories, and the 7 stages of ishq, matching a vintage scrapbook aesthetic.
+I am growing a poetic brand named "@Aqeedat_137" across both Instagram and Pinterest, focused on deep Hindi/Urdu shayari, nostalgic memories, vintage scrapbook collage art, and the 7 stages of ishq.
 - Account Creation / Launch Date: November 29, 2026
-- Current Post Date: November 29, 2026
-- Current Account Age / Day: Day 1 (launched today, November 29, 2026)
+- Current Post Date: December 5, 2026
+- Current Account Age / Day: Day 7 (launched November 29, 2026)
 
-I have generated a post image with this shayari and visual mood:
+I have created a post image with the following details:
 - Shayari in Image: "[Image Mein Jo Shayari Hai Wo Likhein]"
-- Image Visual & Color/Mood Summary: "[Image Ka Mood, Colors Aur Scene Short Mein Likhein]"
+- Image Visual, Style & Mood Summary: "[Image Ka Style, Colors Aur Scene Short Mein Likhein]"
 
 Previous Post Performance (for growth calibration):
-- Previous Post Likes: [Pichli Post Ke Likes Yahan Likhein, ya "None - First Post Today" likhein]
-- Previous Post Views / Reach: [Pichli Post Ke Views Yahan Likhein, ya "None - First Post Today" likhein]
-- Previous Post Saves/Shares/Comments (if any): [Optional - likhein ya "N/A"]
+- Instagram Previous Post Likes: [Insta Pichli Post Ke Likes, ya "N/A"]
+- Instagram Previous Post Views / Reach: [Insta Pichli Post Ke Views, ya "N/A"]
+- Pinterest Previous Pin Impressions / Saves: [Pinterest Pichli Pin Ke Impressions/Saves, ya "N/A"]
 
-Based on today being Day 1 (November 29, 2026) and the previous post's likes and views above, please give me:
-1. A short, poetic, emotionally resonant Instagram caption (2–4 crisp lines, matching the image mood and vintage vibe, without using the words "love", "one-sided love", or "dil").
-2. Exactly 5 high-relevance Instagram hashtags (strictly 5 tags, tailored to shayari, nostalgic memories, vintage/aesthetic mood, and @Aqeedat_137's niche).
-3. One quick growth note based on Day 1 status and the previous post's likes/views telling me what to tweak in hook, length, or mood for the next post.
+Strict Style Rule:
+- Do NOT use the words "love", "one-sided love", or "dil" anywhere in the Instagram caption or Pinterest description. Keep the tone deep, nostalgic, poetic, and emotionally resonant.
+
+Based on today being Day 7 (December 5, 2026) and the previous performance numbers above, please generate the following in a clean, ready-to-copy format:
+
+### PART 1: INSTAGRAM
+1. **Instagram Caption:** A short, poetic, heart-touching caption (2–4 crisp lines matching the image's vintage scrapbook mood and shayari).
+2. **Instagram Hashtags:** Exactly 5 high-relevance hashtags (strictly 5 tags tailored to Hindi/Urdu shayari, nostalgic memories, vintage aesthetic, and @Aqeedat_137's niche).
+
+### PART 2: PINTEREST (Search & Aesthetic Discovery Optimized)
+3. **Pinterest Pin Title:** A compelling, searchable title (under 100 characters) blending poetic emotion with aesthetic search terms (e.g., Hindi Shayari, Vintage Scrapbook Art, Aesthetic Poetry).
+4. **Pinterest Pin Description:** A 3–4 line poetic yet keyword-rich description (naturally weaving searchable terms like vintage collage art, Urdu/Hindi shayari, nostalgic quotes, aesthetic wallpaper/post without sounding robotic, while still obeying the banned words rule).
+5. **Pinterest Tagged Topics:** 5 to 8 exact Pinterest Tagged Topics to select when publishing the Pin (e.g., Poetry, Quotes, Vintage Aesthetic, Collage Art, Hindi Quotes, etc.) so Pinterest categorizes and distributes the Pin to the right audience.
+
+### PART 3: DAY 7 GROWTH & NEXT-POST TWEAK
+6. **Quick Growth Insight:** Based on Day 7 momentum and the previous Instagram & Pinterest stats provided above, give 2 short, actionable tips (one for Instagram hook/caption, one for Pinterest keyword/visual angle) to improve reach and saves on the next post.
 
 ```
 
@@ -92,18 +104,30 @@ Based on today being Day 1 (November 29, 2026) and the previous post's likes and
 ## PR 
 
 ```
-I am growing an Instagram account named "@Aqeedat_137" focused on deep Hindi/Urdu shayari, nostalgic memories, and the 7 stages of ishq, matching a vintage scrapbook aesthetic.
+I am growing a poetic brand named "@Aqeedat_137" across both Instagram and Pinterest, focused on deep Hindi/Urdu shayari, nostalgic memories, vintage scrapbook collage art, and the 7 stages of ishq.
 - Account Creation / Launch Date: November 29, 2026
-- Current Post Date: November 29, 2026
-- Current Account Age / Day: Day 1 (launched today, November 29, 2026)
+- Current Post Date: December 5, 2026
+- Current Account Age / Day: Day 7 (launched November 29, 2026)
 
-I have generated a post image with this shayari and visual mood:
+I have created a post image with the following details:
 - Shayari in Image: "[Image Mein Jo Shayari Hai Wo Likhein]"
-- Image Visual & Color/Mood Summary: "[Image Ka Mood, Colors Aur Scene Short Mein Likhein]"
+- Image Visual, Style & Mood Summary: "[Image Ka Style, Colors Aur Scene Short Mein Likhein]"
 
-Based on today being Day 1 (November 29, 2026) and the previous post's likes and views above, please give me:
-1. A short, poetic, emotionally resonant Instagram caption (2–4 crisp lines, matching the image mood and vintage vibe, without using the words "love", "one-sided love", or "dil").
-2. Exactly 5 high-relevance Instagram hashtags (strictly 5 tags, tailored to shayari, nostalgic memories, vintage/aesthetic mood, and @Aqeedat_137's niche).
-3. One quick growth note based on Day 1 status and the previous post's likes/views telling me what to tweak in hook, length, or mood for the next post.
+Strict Style Rule:
+- Do NOT use the words "love", "one-sided love", or "dil" anywhere in the Instagram caption or Pinterest description. Keep the tone deep, nostalgic, poetic, and emotionally resonant.
+
+Based on today being Day 7 (December 5, 2026) and the previous performance numbers above, please generate the following in a clean, ready-to-copy format:
+
+### PART 1: INSTAGRAM
+1. **Instagram Caption:** A short, poetic, heart-touching caption (2–4 crisp lines matching the image's vintage scrapbook mood and shayari).
+2. **Instagram Hashtags:** Exactly 5 high-relevance hashtags (strictly 5 tags tailored to Hindi/Urdu shayari, nostalgic memories, vintage aesthetic, and @Aqeedat_137's niche).
+
+### PART 2: PINTEREST (Search & Aesthetic Discovery Optimized)
+3. **Pinterest Pin Title:** A compelling, searchable title (under 100 characters) blending poetic emotion with aesthetic search terms (e.g., Hindi Shayari, Vintage Scrapbook Art, Aesthetic Poetry).
+4. **Pinterest Pin Description:** A 3–4 line poetic yet keyword-rich description (naturally weaving searchable terms like vintage collage art, Urdu/Hindi shayari, nostalgic quotes, aesthetic wallpaper/post without sounding robotic, while still obeying the banned words rule).
+5. **Pinterest Tagged Topics:** 5 to 8 exact Pinterest Tagged Topics to select when publishing the Pin (e.g., Poetry, Quotes, Vintage Aesthetic, Collage Art, Hindi Quotes, etc.) so Pinterest categorizes and distributes the Pin to the right audience.
+
+### PART 3: DAY 7 GROWTH & NEXT-POST TWEAK
+6. **Quick Growth Insight:** Based on Day 7 momentum and the previous Instagram & Pinterest stats provided above, give 2 short, actionable tips (one for Instagram hook/caption, one for Pinterest keyword/visual angle) to improve reach and saves on the next post.
 
 ```
